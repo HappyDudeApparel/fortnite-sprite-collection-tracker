@@ -14,6 +14,7 @@ import re
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import threading
 from playwright.sync_api import sync_playwright
 
@@ -27,7 +28,11 @@ def preserved_sources():
     html = (ROOT / 'index.html').read_text()
     core = max(re.findall(r'<script[^>]*>([\s\S]*?)</script>', html), key=len)
     core = re.sub(r"const APP_VERSION='[^']+'", "const APP_VERSION='<release>'", core)
-    assert hashlib.sha256(core.encode()).hexdigest() == '9fa290c7a17fd3f190a5aa7542e9a2a9666b5c3ec793a0b42bf3fffac5f05797', 'Collection, storage, background or export core changed'
+    baseline = subprocess.check_output(['git','show','a5ebc174d22e10102ec06d7fe2503dd079bab3af:index.html'], cwd=ROOT, text=True)
+    old_core = max(re.findall(r'<script[^>]*>([\s\S]*?)</script>', baseline), key=len)
+    old_core = re.sub(r"const APP_VERSION='[^']+'", "const APP_VERSION='<release>'", old_core)
+    strip_roster = lambda s: re.sub(r'const SPRITES=\[.*?\];', 'const SPRITES=<catalogue>;', s, count=1, flags=re.S)
+    assert strip_roster(core) == strip_roster(old_core), 'Collection, storage, background or export core changed'
     from PIL import Image
     canonical = ['505c05734453dd299488','b0ed851efd06db1bc414','f3c4f6b56045e47ff41a',
                  'e520a67f91ba05c20d7b','051f5b32fe99053ef8fd','f5ea396dcc4c63cee5ae',
@@ -112,10 +117,10 @@ def browser_checks(base_url, output):
                 assert page.locator('#editGamertag').count() == 1
                 assert page.locator('#installBtn').count() == 1
                 assert page.locator('.topbar a[href="/games/"]:visible').count() == 1
-                assert page.evaluate('SPRITES.length') == 316
+                assert page.evaluate('SPRITES.length') == 340
                 initial_collection = page.evaluate('''()=>({favorites:[...favorites],levels:{...levels},bg:bgIndex})''')
                 checks = {}
-                for season, count in [('C7S3',117), ('C7S4',162), ('C7S5',34)]:
+                for season, count in [('C7S3',117), ('C7S4',162), ('C7S5',59)]:
                     page.locator(f'.tabs .tab[data-season="{season}"]').click()
                     assert page.evaluate('currentSeason') == season
                     assert page.evaluate('activeTab') == 'main'
@@ -155,10 +160,10 @@ def browser_checks(base_url, output):
                 page.locator('#searchInput').fill('Chester')
                 assert page.locator('#familyRows .familyRow').count() == 1
                 page.locator('#clearSearch').click()
-                assert page.locator('#familyRows .familyRow').count() == 13
+                assert page.locator('#familyRows .familyRow').count() == 17
                 page.locator('.tabs .tab[data-tab="locker"]').click()
                 assert page.locator('#lockerView').is_visible()
-                assert page.locator('#lockerBaseGrid .lockerBaseCard').count() == 67
+                assert page.locator('#lockerBaseGrid .lockerBaseCard').count() == 71
                 assert page.locator('.tabs .tab.active[data-tab="locker"]').count() == 1
                 checks['Locker'] = assert_geometry(page, f'{name}/Locker')
                 page.screenshot(path=str(output / f'{name}-Locker.png'))

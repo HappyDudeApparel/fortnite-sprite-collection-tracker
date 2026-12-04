@@ -1,5 +1,7 @@
 name: Sprite Arcade staging gameplay QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -158,6 +160,10 @@ jobs:
               print('PASS',label,'3D: world builds, player + enemies load, movement works, no errors')
               prod=context.new_page();perr=[];prod.on('pageerror',lambda e:perr.append(str(e)))
               prod.goto(B+'/',wait_until='domcontentloaded',timeout=60000)
+              prod.wait_for_selector('.familyRow[data-family="Chester"]',timeout=30000)
+              assert prod.evaluate('currentSeason')=='C7S5'
+              assert prod.evaluate('countable().length')==59
+              prod.locator('button[data-season="C7S4"]').click()
               prod.wait_for_selector('.familyRow[data-family="Honey"]',timeout=30000)
               assert prod.evaluate('countable().length')==162,'production collection changed'
               prod.locator('a.playGamesBtn:visible').first.click()
@@ -173,6 +179,7 @@ jobs:
           server.shutdown()
           PY
       - name: Verify publicly served staging routes
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           python - <<'PY'

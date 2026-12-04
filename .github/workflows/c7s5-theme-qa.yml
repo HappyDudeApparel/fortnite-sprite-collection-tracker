@@ -1,5 +1,7 @@
 name: Approved season designs and collection regression QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -20,6 +22,7 @@ jobs:
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Install browser and artwork validators
@@ -33,6 +36,7 @@ jobs:
       - name: Validate approved artwork, navigation and independent season persistence
         run: python scripts/qa-navigation.py --output /tmp/c7s5-premium-qa/navigation
       - name: Verify GitHub Pages publication and live themes
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: python scripts/qa-c7s5-live.py --output /tmp/c7s5-premium-qa --timeout 180
       - uses: actions/upload-artifact@v4
         if: always()

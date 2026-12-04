@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sprite Collection Locker v2.0.65 non-destructive source QA."""
+"""Sprite Collection Locker v2.0.66 non-destructive source QA."""
 from pathlib import Path
 import json
 import re
@@ -53,7 +53,7 @@ for r in records:
         assert r["image"] and (root / r["image"]).is_file(), (r["id"], r["image"])
     if r["id"] >= 538:
         assert r["variantKey"] in ("Base","Fortune","Cursed","Gold")
-for token in ("function isSecretHidden(s)", "c7s5SecretCell", "function isSecretHidden(s){return false}", "59 released portraits", "const APP_VERSION='2.0.65'"):
+for token in ("function isSecretHidden(s)", "c7s5SecretCell", "function isSecretHidden(s){return false}", "59 released portraits", "const APP_VERSION='2.0.66'"):
     assert token in html, token
 for key in ("sprite-mobile-v33-selected", "sprite-mobile-v33-levels", "sprite-mobile-v33-favorites", "sprite-mobile-v33-bg", "scl-clean-view-mode"):
     assert key in html, key
@@ -93,11 +93,27 @@ version = json.loads((root/"version.json").read_text())
 assets = json.loads((root/"asset-manifest.json").read_text())
 pwa = json.loads((root/"manifest.webmanifest").read_text())
 sw = (root/"service-worker.js").read_text()
-assert version["version"] == assets["version"] == "2.0.65"
+assert version["version"] == assets["version"] == "2.0.66"
 assert version["artwork"]["localC7S5PortraitCount"] == 59
-assert pwa["start_url"] == "./index.html?v=2.0.65"
-assert "sprites-tracker-${APP_VERSION}" in sw or "const APP_VERSION = '2.0.65'" in sw
+assert pwa["start_url"] == "./index.html?v=2.0.66"
+assert "sprites-tracker-${APP_VERSION}" in sw or "const APP_VERSION = '2.0.66'" in sw
 assert len(set(assets["assets"])) == len(assets["assets"])
 for i in range(538, 562):
     assert by_id[i]["image"] in assets["assets"]
-print("PASS C7S5 v2.0.65 QA — 59 season, 338 combined, archives unchanged")
+print("PASS C7S5 v2.0.66 QA — 59 season, 338 combined, archives unchanged")
+
+# Exact v2.0.65 baseline: no app changes except the two approved metadata fields and version.
+baseline = subprocess.check_output(["git", "show", "a5ebc174d22e10102ec06d7fe2503dd079bab3af:index.html"], cwd=root, text=True)
+base_match = re.search(pattern, baseline, re.S)
+base_records = json.loads(base_match.group(1))
+assert [r["id"] for r in records] == [r["id"] for r in base_records]
+for before, after in zip(base_records, records):
+    if 545 <= before["id"] <= 561:
+        assert after["inGameReleaseState"].startswith("Released 2026-11-22")
+        assert after["location"] != before["location"]
+        assert {k:v for k,v in after.items() if k not in ("location","inGameReleaseState")} == {k:v for k,v in before.items() if k not in ("location","inGameReleaseState")}
+    else:
+        assert before == after
+assert html.replace(match.group(1), base_match.group(1)).replace("2.0.66", "2.0.65") == baseline
+assert pwa["id"] == "./sprite-collection-locker-v2.0.30"
+print("PASS exact v2.0.65 baseline: all 340 IDs, artwork references, backgrounds, app logic and storage semantics preserved; only approved metadata and version changed")
