@@ -1,5 +1,7 @@
 name: Sprite Arcade staging gameplay QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -177,6 +179,7 @@ jobs:
           server.shutdown()
           PY
       - name: Verify publicly served staging routes
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           python - <<'PY'

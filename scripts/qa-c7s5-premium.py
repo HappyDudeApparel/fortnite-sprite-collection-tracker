@@ -115,7 +115,8 @@ def browser_checks(base_url, output, version):
             assert page.locator('.familyRow').count() == 17
             assert page.locator('#mainLegend .legendItem').count() == 4
             assert page.locator('.familyRow .spriteCell').count() == 59
-            assert page.locator('.familyRow .c7s5Await').count() == 0  # All actual catalogue entries have artwork
+            assert page.locator('.familyRow .c7s5Await').count() == 9  # 17 families × 4 slots minus 59 actual illustrated variants
+            assert page.locator('.familyRow .c7s5Unreleased').count() == 0
             initial_storage = storage_state(page)
             theme_geometry = []
             for theme in THEMES:

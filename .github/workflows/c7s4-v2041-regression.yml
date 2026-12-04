@@ -1,5 +1,7 @@
 name: Sprite Locker release regression QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -124,6 +126,7 @@ jobs:
           server.shutdown()
           PY
       - name: Verify published production version and all 17 real image responses
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail

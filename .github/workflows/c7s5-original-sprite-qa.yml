@@ -1,5 +1,7 @@
 name: C7S5 original Sprite sizing & season preservation QA
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [fix/c7s5-full-size-transparent-sprites-v2054, main]
     paths:
@@ -38,9 +40,9 @@ jobs:
           assert 'border: 0 !important' in css
           assert 'object-fit: contain !important' in css
           assert 'body.season-c7s5:has(#mainView.active)' in css
-          assert "const APP_VERSION='2.0.66'" in s
-          assert json.loads(pathlib.Path('version.json').read_text())['version']=='2.0.66'
-          assert json.loads(pathlib.Path('asset-manifest.json').read_text())['version']=='2.0.66'
+          version=json.loads(pathlib.Path('version.json').read_text())['version']
+          assert "const APP_VERSION='"+version+"'" in s
+          assert json.loads(pathlib.Path('asset-manifest.json').read_text())['version']==version
           print('PASS: canonical images, three rosters, stable script data, complete 4-lane CSS, PWA version')
           PY
       - name: Install Chromium
