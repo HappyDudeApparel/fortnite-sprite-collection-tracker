@@ -1,18 +1,21 @@
-/* Browser smoke-test of v2.0.65, independent of saved real-user progress. */
+/* Browser smoke-test of v2.0.66, independent of saved real-user progress. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
 (async () => {
   const browser = await chromium.launch({headless:true});
   try {
-    for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+    for (const viewport of [{width:320,height:640},{width:360,height:800},{width:390,height:844},{width:844,height:390},{width:768,height:1024},{width:1024,height:768},{width:1440,height:900}]) {
       const page = await browser.newPage({ viewport });
       const pageErrors = [];
       page.on('pageerror', e => pageErrors.push(e.message));
       await page.goto('http://127.0.0.1:8765/index.html', {waitUntil:'domcontentloaded'});
       await page.waitForSelector('#summary .sumNum', {timeout:25000});
       await page.locator('button.tab[data-season="C7S5"]').click();
-      assert(await page.locator('#summary').innerText().then(x=>x.includes('59')),'Missing C7S5 count 59');
+      assert.equal(await page.evaluate('countable().length'),59);
+      assert.equal(await page.locator('.familyRow').count(),17);
+      assert.equal(await page.evaluate('APP_VERSION'),'2.0.66');
+      assert(await page.evaluate(()=>SPRITES.filter(s=>s.id>=545&&s.id<=561).every(s=>s.inGameReleaseState.startsWith('Released 2026-11-22')&&!s.location.includes('not yet confirmed'))));
       for(const family of ['Mini Miku','Squiplash']){
         const row=page.locator('.familyRow[data-family="'+family+'"]');
         assert.equal(await row.count(),1,'Missing family '+family);

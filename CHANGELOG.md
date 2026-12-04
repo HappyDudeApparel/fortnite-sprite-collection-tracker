@@ -1,3 +1,10 @@
+## v2.0.66 — December 3, 2026
+
+- Reconcile the 17 Gold/Oscar in-game release records (November 22) and verified acquisition descriptions. Site collection eligibility was already active; all 338 collectible entries remain unchanged.
+- Preserve original images, IDs, backgrounds, CSS, UI behaviour, game assets, and installed-app identity. No inferred numerical drop rates or summon costs.
+- Refresh stale regression expectations and add exact v2.0.65 preservation checks. QA outcomes are recorded by GitHub Actions, not assumed here.
+- Sources: [Epic Captain’s Day](https://communities.epicgames.com/thread/captains-day-oscar-november-22/eOQD), [Fortnite.GG](https://fortnite.gg/sprites), [Insider Gaming gameplay guide](https://insider-gaming.com/week-4-sprites-fortnite-treasure-hunters/). The latter supplies additional acquisition routes; no guaranteed drops are asserted.
+
 ## v2.0.65 — November 16, 2026
 
 - Show real, original pink Zee portrait and proper name immediately in Treasure Hunters and Locker, regardless of owned or missing status; Zee remains classified secret-rare and retains its independent ownership/level controls. Removed effective mystery-gating without any progress reset.
