@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "published": "2026-12-06",
-  "notes": "Infinite Season 1: 21 new forms, three returning originals, 359 unique collectible entries. Treasure Hunters historical metadata reconciled. Release candidate; source portrait import and browser QA required before merge.",
+  "notes": "Infinite Season 1: 21 new forms, three returning originals, 359 unique collectible entries. Treasure Hunters historical metadata reconciled. All 21 source portraits imported; static and seven-viewport browser acceptance passed.",
   "artwork": {
     "kind": "verified individual Fortnite.GG source WebP icons (512 x 512)",
     "localC7S5PortraitCount": 59,
@@ -42,7 +42,8 @@
     "C7S3/C7S4 original records unchanged, same localStorage keys",
     "Zee name and authentic pink portrait always visible (secret rare classification retained)",
     "Sweet Dreams Mythic Base only, verified against official Fortnite.GG image and source page",
-    "Zee ownership state and stable storage keys unaffected"
+    "Zee ownership state and stable storage keys unaffected",
+    "C8S1: 21 authentic local portraits; 24 active forms; 359 unique collectibles; seven viewport browser acceptance passed"
   ],
   "artworkPresentation": "Unboxed and centered original alpha PNG/WebP; large portrait and variants, unified header+row horizontal scrolling on narrow screens",
   "lockerRelease": {
@@ -62,6 +63,8 @@
     "seasonCount": 24,
     "uniqueCollectibles": 359,
     "unvaulted": "Announced, no verified individual forms",
-    "portraitManifest": "docs/C8S1-PORTRAITS.json"
+    "portraitManifest": "docs/C8S1-PORTRAITS.json",
+    "artworkVerified": 21,
+    "acceptanceRun": 47672719116
   }
 }

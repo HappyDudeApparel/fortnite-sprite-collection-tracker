@@ -1,6 +1,6 @@
-# v2.1.0 Infinite Season 1 — release candidate
+# v2.1.0 Infinite Season 1 — December 6, 2026
 
-Do not merge before source import and QA pass. Current season has 24 forms (21 new + three original records). Global collectible total is 359; no duplicated progress. Nox Base summon cost is withheld because the directory's 100 Dust is anomalous. Historical rates: https://spritechecklist.org/drop-rates/. Existing archive and Locker assets stay intact. New scoped cyan/violet theme uses original source portraits, not generated character art.
+Source import and dedicated static and seven-viewport browser acceptance passed (Actions run 47672719116). Current season has 24 forms (21 new + three original records). Global collectible total is 359; no duplicated progress. Nox Base summon cost is withheld because the directory's 100 Dust is anomalous. Historical rates: https://spritechecklist.org/drop-rates/. Existing archive and Locker assets stay intact. New scoped cyan/violet theme uses original source portraits, not generated character art.
 
 # Sprite Collection Locker — v2.0.65 · November 16, 2026
 
