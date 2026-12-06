@@ -1,0 +1,144 @@
+{
+  "checked": "2026-12-06",
+  "epic": "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80",
+  "historical": "https://spritechecklist.org/drop-rates/",
+  "entries": [
+    {
+      "id": 562,
+      "name": "Fin",
+      "page": "https://fortnite.gg/sprites/354-fin",
+      "target": "assets/sprites/c8s1/354-fin.webp"
+    },
+    {
+      "id": 563,
+      "name": "Infinite Fin",
+      "page": "https://fortnite.gg/sprites/355-infinite-fin",
+      "target": "assets/sprites/c8s1/355-infinite-fin.webp"
+    },
+    {
+      "id": 564,
+      "name": "Nox",
+      "page": "https://fortnite.gg/sprites/345-nox",
+      "target": "assets/sprites/c8s1/345-nox.webp"
+    },
+    {
+      "id": 565,
+      "name": "Infinite Nox",
+      "page": "https://fortnite.gg/sprites/346-infinite-nox",
+      "target": "assets/sprites/c8s1/346-infinite-nox.webp"
+    },
+    {
+      "id": 566,
+      "name": "Nox (Out of Time)",
+      "page": "https://fortnite.gg/sprites/358-nox-out-of-time",
+      "target": "assets/sprites/c8s1/358-nox-out-of-time.webp"
+    },
+    {
+      "id": 567,
+      "name": "Dirk",
+      "page": "https://fortnite.gg/sprites/340-dirk",
+      "target": "assets/sprites/c8s1/340-dirk.webp"
+    },
+    {
+      "id": 568,
+      "name": "Infinite Dirk",
+      "page": "https://fortnite.gg/sprites/341-infinite-dirk",
+      "target": "assets/sprites/c8s1/341-infinite-dirk.webp"
+    },
+    {
+      "id": 569,
+      "name": "Cammo",
+      "page": "https://fortnite.gg/sprites/357-cammo",
+      "target": "assets/sprites/c8s1/357-cammo.webp"
+    },
+    {
+      "id": 570,
+      "name": "Infinite Cammo",
+      "page": "https://fortnite.gg/sprites/347-infinite-cammo",
+      "target": "assets/sprites/c8s1/347-infinite-cammo.webp"
+    },
+    {
+      "id": 571,
+      "name": "Maddival",
+      "page": "https://fortnite.gg/sprites/342-maddival",
+      "target": "assets/sprites/c8s1/342-maddival.webp"
+    },
+    {
+      "id": 572,
+      "name": "Infinite Maddival",
+      "page": "https://fortnite.gg/sprites/356-infinite-maddival",
+      "target": "assets/sprites/c8s1/356-infinite-maddival.webp"
+    },
+    {
+      "id": 573,
+      "name": "Burdie",
+      "page": "https://fortnite.gg/sprites/352-burdie",
+      "target": "assets/sprites/c8s1/352-burdie.webp"
+    },
+    {
+      "id": 574,
+      "name": "Infinite Burdee",
+      "page": "https://fortnite.gg/sprites/353-infinite-burdee",
+      "target": "assets/sprites/c8s1/353-infinite-burdee.webp"
+    },
+    {
+      "id": 575,
+      "name": "Durrry",
+      "page": "https://fortnite.gg/sprites/359-durrry",
+      "target": "assets/sprites/c8s1/359-durrry.webp"
+    },
+    {
+      "id": 576,
+      "name": "Infinite Durrry",
+      "page": "https://fortnite.gg/sprites/360-infinite-durrry",
+      "target": "assets/sprites/c8s1/360-infinite-durrry.webp"
+    },
+    {
+      "id": 577,
+      "name": "Stitchup",
+      "page": "https://fortnite.gg/sprites/343-stitchup",
+      "target": "assets/sprites/c8s1/343-stitchup.webp"
+    },
+    {
+      "id": 578,
+      "name": "Infinite Stitchup",
+      "page": "https://fortnite.gg/sprites/344-infinite-stitchup",
+      "target": "assets/sprites/c8s1/344-infinite-stitchup.webp"
+    },
+    {
+      "id": 579,
+      "name": "Fixem",
+      "page": "https://fortnite.gg/sprites/350-fixem",
+      "target": "assets/sprites/c8s1/350-fixem.webp"
+    },
+    {
+      "id": 580,
+      "name": "Infinite Fixem",
+      "page": "https://fortnite.gg/sprites/351-infinite-fixem",
+      "target": "assets/sprites/c8s1/351-infinite-fixem.webp"
+    },
+    {
+      "id": 581,
+      "name": "Specks",
+      "page": "https://fortnite.gg/sprites/348-specks",
+      "target": "assets/sprites/c8s1/348-specks.webp"
+    },
+    {
+      "id": 582,
+      "name": "Infinite Specks",
+      "page": "https://fortnite.gg/sprites/349-infinite-specks",
+      "target": "assets/sprites/c8s1/349-infinite-specks.webp"
+    }
+  ],
+  "returningIDs": [
+    1,
+    29,
+    152
+  ],
+  "upcomingIDs": [
+    113,
+    120,
+    92,
+    71
+  ]
+}

@@ -1,3 +1,8 @@
+## v2.1.0 — December 6, 2026 (release candidate)
+
+- Infinite Season 1: 21 new forms across ten families; three existing returning IDs, 24 active, 359 unique collectible entries. Unvaulted announced but no invented entries.
+- Historical Treasure Hunters rates and acquisition corrected; artwork and progress preserved. Original source import and browser QA gate publication.
+
 ## v2.0.65 — November 16, 2026
 
 - Show real, original pink Zee portrait and proper name immediately in Treasure Hunters and Locker, regardless of owned or missing status; Zee remains classified secret-rare and retains its independent ownership/level controls. Removed effective mystery-gating without any progress reset.

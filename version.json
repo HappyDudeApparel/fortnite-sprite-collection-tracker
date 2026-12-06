@@ -1,7 +1,7 @@
 {
-  "version": "2.0.65",
-  "published": "2026-11-16",
-  "notes": "Show genuine Zee portrait and name from the outset, without requiring ownership; correct Sweet Dreams to Mythic and original Fortnite.GG source. 59 Treasure Hunters / 338 site total unchanged; existing ownership, artwork, Vault and archived seasons preserved.",
+  "version": "2.1.0",
+  "published": "2026-12-06",
+  "notes": "Infinite Season 1: 21 new forms, three returning originals, 359 unique collectible entries. Treasure Hunters historical metadata reconciled. Release candidate; source portrait import and browser QA required before merge.",
   "artwork": {
     "kind": "verified individual Fortnite.GG source WebP icons (512 x 512)",
     "localC7S5PortraitCount": 59,
@@ -51,5 +51,17 @@
     "images": "authentic original sources",
     "sourceDataUnchanged": true,
     "storageKeysUnchanged": true
+  },
+  "infinite": {
+    "newForms": 21,
+    "returningIDs": [
+      1,
+      29,
+      152
+    ],
+    "seasonCount": 24,
+    "uniqueCollectibles": 359,
+    "unvaulted": "Announced, no verified individual forms",
+    "portraitManifest": "docs/C8S1-PORTRAITS.json"
   }
 }

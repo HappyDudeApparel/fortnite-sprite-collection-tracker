@@ -1,3 +1,7 @@
+# v2.1.0 Infinite Season 1 — release candidate
+
+Do not merge before source import and QA pass. Current season has 24 forms (21 new + three original records). Global collectible total is 359; no duplicated progress. Nox Base summon cost is withheld because the directory's 100 Dust is anomalous. Historical rates: https://spritechecklist.org/drop-rates/. Existing archive and Locker assets stay intact. New scoped cyan/violet theme uses original source portraits, not generated character art.
+
 # Sprite Collection Locker — v2.0.65 · November 16, 2026
 
 Targeted follow-up to v2.0.64: Zee now always displays its authentic pink crystalline portrait and name, including when missing. Its secret-rare classification and ownership data remain intact; tapping still cycles normal ownership/levels. Sweet Dreams is Mythic Base-only with verified source and level-up metadata, unchanged original artwork. C7S5 count stays 59, combined stays 338; all older data and Vault UI are preserved.

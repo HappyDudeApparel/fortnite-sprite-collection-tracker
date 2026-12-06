@@ -1,0 +1,32 @@
+name: Infinite v2.1.0 source import and acceptance
+on:
+  push:
+    branches: [release/v2.1.0-infinite]
+    paths: ['.github/workflows/c8s1-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-and-qa:
+    if: github.ref == 'refs/heads/release/v2.1.0-infinite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install pillow beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/import_c8s1_art.py
+      - run: python scripts/qa-c8s1.py
+      - run: |
+          python -m http.server 8765 > /tmp/scl-server.log 2>&1 &
+          python scripts/qa-c8s1-browser.py
+      - name: Commit validated original portraits to review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/sprites/c8s1 index.html docs/C8S1-PORTRAITS.json
+          git commit -m 'v2.1.0: validate and import 21 original Infinite portraits'
+          git push origin HEAD:release/v2.1.0-infinite

@@ -1,5 +1,5 @@
 {
-  "version": "2.0.65",
+  "version": "2.1.0",
   "assets": [
     "assets/embedded/005fd1b8eb54ef02b99a.webp",
     "assets/embedded/0072a448396462a0fbbc.webp",
@@ -442,6 +442,28 @@
     "assets/sprites/c7s5/sir-oscar-the-second-gold.webp",
     "assets/sprites/c7s5/sir-oscar-the-second-base.webp",
     "assets/sprites/c7s5/sir-oscar-the-second-fortune.webp",
-    "assets/sprites/c7s5/sir-oscar-the-second-cursed.webp"
+    "assets/sprites/c7s5/sir-oscar-the-second-cursed.webp",
+    "assets/sprites/c8s1/354-fin.webp",
+    "assets/sprites/c8s1/355-infinite-fin.webp",
+    "assets/sprites/c8s1/345-nox.webp",
+    "assets/sprites/c8s1/346-infinite-nox.webp",
+    "assets/sprites/c8s1/358-nox-out-of-time.webp",
+    "assets/sprites/c8s1/340-dirk.webp",
+    "assets/sprites/c8s1/341-infinite-dirk.webp",
+    "assets/sprites/c8s1/357-cammo.webp",
+    "assets/sprites/c8s1/347-infinite-cammo.webp",
+    "assets/sprites/c8s1/342-maddival.webp",
+    "assets/sprites/c8s1/356-infinite-maddival.webp",
+    "assets/sprites/c8s1/352-burdie.webp",
+    "assets/sprites/c8s1/353-infinite-burdee.webp",
+    "assets/sprites/c8s1/359-durrry.webp",
+    "assets/sprites/c8s1/360-infinite-durrry.webp",
+    "assets/sprites/c8s1/343-stitchup.webp",
+    "assets/sprites/c8s1/344-infinite-stitchup.webp",
+    "assets/sprites/c8s1/350-fixem.webp",
+    "assets/sprites/c8s1/351-infinite-fixem.webp",
+    "assets/sprites/c8s1/348-specks.webp",
+    "assets/sprites/c8s1/349-infinite-specks.webp",
+    "assets/ui/c8s1-infinite.css"
   ]
 }
