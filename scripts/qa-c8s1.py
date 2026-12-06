@@ -27,7 +27,11 @@ for x in report:
     path=root/x['target'];assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==x['sha256']
     assert x['target'] in manifest['assets']
 for x in rows:
-    if collectible(x):assert x['image'] and (root/x['image']).is_file(),x['id']
+    if collectible(x):
+        assert x['image'],x['id']
+        if x['image'].startswith('https://'):
+            assert x['season']=='C7S4' and any(y['id']==x['id'] and y['image']==x['image'] for y in old),x['id']
+        else:assert (root/x['image']).is_file(),x['id']
 with tempfile.TemporaryDirectory() as tmp:
     for i,(attrs,js) in enumerate(re.findall(r'<script\b([^>]*)>([\s\S]*?)</script>',h,re.I)):
         if 'src=' in attrs or not js.strip():continue

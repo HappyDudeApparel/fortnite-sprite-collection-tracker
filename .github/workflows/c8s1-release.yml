@@ -2,7 +2,7 @@ name: Infinite v2.1.0 source import and acceptance
 on:
   push:
     branches: [release/v2.1.0-infinite]
-    paths: ['.github/workflows/c8s1-release.yml']
+    paths: ['.github/workflows/c8s1-release.yml', 'scripts/qa-c8s1*.py', 'scripts/import_c8s1_art.py']
   workflow_dispatch:
 permissions:
   contents: write
