@@ -1,0 +1,20 @@
+/* Infinite-only theme: original vector-light treatment; source portraits remain unmodified. */
+.infiniteHero{display:none}body.season-c8s1 .infiniteHero{display:flex;position:relative;align-items:center;justify-content:space-between;min-height:180px;padding:clamp(14px,3vw,30px);margin-bottom:14px;border:1px solid #65dfff77;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 85% 40%,#423079 0,transparent 58%),repeating-linear-gradient(125deg,transparent 0 55px,#6ee4ff10 56px 57px),linear-gradient(120deg,#06182d,#102e57 65%,#211635);box-shadow:0 8px 24px #0005}
+.infiniteCopy{position:relative;z-index:1;max-width:66%}.infiniteCopy small{color:#a5f0ff;font-weight:800;letter-spacing:.12em}.infiniteCopy h1{font:1000 clamp(28px,5vw,58px)/1 system-ui,sans-serif;letter-spacing:.05em;color:#e4fcff;margin:8px 0;text-shadow:0 0 18px #69c4ff}.infiniteCopy strong{color:#b0a6ff}.infiniteCopy p{font-size:12px;color:#dbedff;margin:7px 0}.infinitePortraits{display:flex;align-items:center;justify-content:center;width:34%}.infinitePortraits img{width:35%;object-fit:contain;filter:drop-shadow(0 0 12px #7ddfff66)}.infinitePortraits img:nth-child(2){width:43%}
+body.season-c8s1 .variantTable{overflow-x:auto!important;overflow-y:visible!important;--inf-family:clamp(122px,25vw,220px);--inf-cell:clamp(76px,12vw,120px)}
+body.season-c8s1 .variantLegend,body.season-c8s1 #familyRows,body.season-c8s1 .familyRow{width:100%!important;min-width:calc(var(--inf-family) + 4 * var(--inf-cell))!important;max-width:none!important}
+body.season-c8s1 .variantLegend,body.season-c8s1 .familyRow{display:grid!important;grid-template-columns:minmax(var(--inf-family),1.6fr) repeat(4,minmax(var(--inf-cell),1fr))!important;gap:0!important;padding:6px 0!important;align-items:center!important;overflow:visible!important}
+body.season-c8s1 .variantLegend{background:#13294b!important;min-height:44px!important}
+body.season-c8s1 .familyRow{background:linear-gradient(110deg,#102640,#191d3e)!important;border-color:#50c9ee35!important;min-height:78px!important;margin:0!important}
+body.season-c8s1 .familyHero{display:grid!important;grid-template-columns:clamp(40px,7vw,70px) minmax(0,1fr)!important;gap:4px!important;padding:4px!important;text-align:left!important;justify-items:start!important}
+body.season-c8s1 .familyHero img,body.season-c8s1 .spriteCell img{width:clamp(48px,9vw,78px)!important;height:clamp(48px,9vw,78px)!important;object-fit:contain!important;transform:none!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.season-c8s1 .familyName{white-space:normal!important;font-size:clamp(11px,1.4vw,16px)!important}
+body.season-c8s1 .familyCount{display:block!important;font-size:9px!important}
+body.season-c8s1 .spriteCell,body.season-c8s1 .emptyCell{width:100%!important;min-width:0!important;max-width:none!important}
+body.season-c8s1 .legendItem{font-size:clamp(9px,1.2vw,12px)!important;white-space:normal!important;justify-content:center!important}
+body.season-c8s1 .variantList{grid-template-columns:repeat(4,minmax(76px,1fr))!important;min-width:340px!important}
+body.season-c8s1 .variantRail{overflow-x:auto!important}
+.dot.v-Infinite{background:linear-gradient(135deg,#63f7ff,#5067ff)!important}.dot.v-SpecialEvent{background:linear-gradient(135deg,#fc9cff,#7e46d3)!important}.dot.v-Unvaulted{background:linear-gradient(135deg,#82f7c2,#177d80)!important}
+body.season-c8s1 .tab[data-season="C8S1"].active{background:linear-gradient(125deg,#2b62ac,#7154bc)!important;color:white!important}
+body .app #sclHeader.sclHeader.topbar .sclNavigation{grid-template-columns:repeat(5,minmax(44px,1fr))!important}
+@media(max-width:760px){body .app #sclHeader.sclHeader.topbar .sclNavigation .tab{padding:0 2px!important;min-width:0!important}body .app #sclHeader.sclHeader.topbar .sclNavigation .tab small{font-size:8px!important;white-space:normal!important}.infiniteCopy{max-width:75%}.infinitePortraits{width:25%}.infinitePortraits img{width:48%}.infinitePortraits img:last-child{display:none}}
