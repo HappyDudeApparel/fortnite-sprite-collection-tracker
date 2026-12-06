@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "assets": [
     "assets/embedded/005fd1b8eb54ef02b99a.webp",
     "assets/embedded/0072a448396462a0fbbc.webp",
@@ -464,6 +464,8 @@
     "assets/sprites/c8s1/351-infinite-fixem.webp",
     "assets/sprites/c8s1/348-specks.webp",
     "assets/sprites/c8s1/349-infinite-specks.webp",
-    "assets/ui/c8s1-infinite.css"
+    "assets/ui/c8s1-infinite.css",
+    "assets/ui/v211-restoration.css",
+    "assets/ui/v211-art-normalization.js"
   ]
 }

@@ -1,3 +1,9 @@
+## v2.1.1 — December 6, 2026
+
+- Restore original calibrated featured canvas and measured transition; remove substitute scene and floor ring. Preserve 58 calibration records.
+- Reserve mastery lanes, normalize visible portrait bounds without editing source images, repair frame spacing and five-tab navigation.
+- Preserve 359 collectibles and saved progress.
+
 ## v2.1.0 — December 6, 2026 (release candidate)
 
 - Infinite Season 1: 21 new forms across ten families; three existing returning IDs, 24 active, 359 unique collectible entries. Unvaulted announced but no invented entries.

@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "published": "2026-12-06",
-  "notes": "Infinite Season 1: 21 new forms, three returning originals, 359 unique collectible entries. Treasure Hunters historical metadata reconciled. All 21 source portraits imported; static and seven-viewport browser acceptance passed.",
+  "notes": "Original calibrated featured canvas, no added floor ring, reserved mastery meter lanes, individual alpha-bound display sizing, Locker frame spacing and five-tab navigation.",
   "artwork": {
     "kind": "verified individual Fortnite.GG source WebP icons (512 x 512)",
     "localC7S5PortraitCount": 59,
@@ -66,5 +66,9 @@
     "portraitManifest": "docs/C8S1-PORTRAITS.json",
     "artworkVerified": 21,
     "acceptanceRun": 47672719116
+  },
+  "restoration": {
+    "backgroundCount": 58,
+    "source": "Original drawFeatured renderer; no background or roster edits"
   }
 }

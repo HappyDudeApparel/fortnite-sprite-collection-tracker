@@ -127,11 +127,7 @@
   composition.className='vaultFeaturedComposition';
   featureHead.before(composition);
   composition.append(featureStage,featureHead);
-  const liveScene=document.createElement('div');
-  liveScene.className='vaultLiveScene';
-  liveScene.setAttribute('aria-label','Selected Sprite on its currently selected collection background');
-  liveScene.innerHTML='<img class="vaultLiveBackdrop" alt=""/><div class="vaultLiveFloorGlow" aria-hidden="true"></div><img class="vaultLiveSprite" alt=""/><span class="vaultLiveSparkle" aria-hidden="true">✦</span>';
-  featureStage.prepend(liveScene);
+  // The original native canvas remains the only scene renderer.
   featureHead.firstElementChild.insertAdjacentHTML('beforeend',
     '<div class="vaultSelectedDescription" id="vaultSelectedDescription"></div>'+
     '<div class="vaultSelectedStatus" id="vaultSelectedStatus" aria-live="polite"></div>');
@@ -140,21 +136,6 @@
     const entry=byId(selectedId);
     const background=BACKGROUNDS[bgIndex];
     if(!entry||!background)return;
-    const backdrop=liveScene.querySelector('.vaultLiveBackdrop');
-    const image=liveScene.querySelector('.vaultLiveSprite');
-    if(backdrop.getAttribute('src')!==background.file)backdrop.src=background.file;
-    if(image.getAttribute('src')!==entry.image)image.src=entry.image;
-    image.alt=entry.name;
-    backdrop.alt=background.title;
-    const cfg=background.overrides||{};
-    const bx=Number(background.width)||1448, by=Number(background.height)||1086;
-    const anchorX=Number.isFinite(Number(cfg.anchorX))?Number(cfg.anchorX):bx/2;
-    const anchorY=Number.isFinite(Number(cfg.anchorY))?Number(cfg.anchorY):by*.7;
-    const hover=Number.isFinite(Number(cfg.hover))?Number(cfg.hover):0;
-    const heroWidth=Number.isFinite(Number(cfg.heroWidth))?Number(cfg.heroWidth):244;
-    image.style.left=Math.max(22,Math.min(78,100*anchorX/bx))+'%';
-    image.style.top=Math.max(35,Math.min(78,100*(anchorY-hover)/by))+'%';
-    image.style.width=Math.max(33,Math.min(56,100*heroWidth/bx*2.5))+'%';
     featureHead.querySelector('#vaultSelectedDescription').textContent=entry.description||entry.effect||'';
     const status=featureHead.querySelector('#vaultSelectedStatus');
     let stateText='NOT COLLECTED',type='missing';
@@ -244,9 +225,8 @@
       rows*cardHeight+(rows-1)*px(gridCSS.rowGap)+
       px(gridCSS.paddingTop)+px(gridCSS.paddingBottom)+
       px(frameCSS.paddingTop)+px(frameCSS.paddingBottom)+
-      px(frameCSS.borderTopWidth)+px(frameCSS.borderBottomWidth)+2-
-      (state.layout==='grid' && window.innerWidth<768?30:0)); // portraits only
-    if(!Number.isFinite(height)||height<130||height>850)return;
+      px(frameCSS.borderTopWidth)+px(frameCSS.borderBottomWidth)+2); // full measured rows
+    if(!Number.isFinite(height)||height<30)return;
     for(const prop of ['height','min-height','max-height'])
       scrollFrame.style.setProperty(prop,height+'px','important');
   };

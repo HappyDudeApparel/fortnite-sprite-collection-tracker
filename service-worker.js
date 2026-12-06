@@ -1,5 +1,5 @@
-// Sprite Collection Locker — v2.1.0. Cache conservatively on low-storage devices.
-const APP_VERSION = '2.1.0';
+// Sprite Collection Locker — v2.1.1. Cache conservatively on low-storage devices.
+const APP_VERSION = '2.1.1';
 const CACHE_NAME = `sprites-tracker-${APP_VERSION}`;
 const APP_SHELL = ['./index.html','./manifest.webmanifest','./version.json'];
 

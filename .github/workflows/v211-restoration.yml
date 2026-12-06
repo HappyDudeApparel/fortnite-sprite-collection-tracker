@@ -1,0 +1,24 @@
+name: v2.1.1 calibrated restoration acceptance
+on:
+  push:
+    branches: [release/v2.1.1-calibration-restoration]
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 >/tmp/scl-v211-http.log 2>&1 &
+          python scripts/qa-v211-restoration.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v211-restoration-screenshots
+          path: qa-v211/
